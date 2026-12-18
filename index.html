@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple study task planner that helps you organize assignments and deadlines.">
+  <title>FocusFlow — Study Planner</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <h1>FocusFlow</h1>
+        <p class="subtitle">Make a plan. Take it one task at a time.</p>
+      </div>
+      <div class="date-chip" id="today-label"></div>
+    </header>
+
+    <section class="stats" aria-label="Task statistics">
+      <article class="stat-card"><span id="total-count">0</span><small>Total tasks</small></article>
+      <article class="stat-card"><span id="open-count">0</span><small>To do</small></article>
+      <article class="stat-card"><span id="done-count">0</span><small>Completed</small></article>
+    </section>
+
+    <section class="panel">
+      <h2>Add a task</h2>
+      <form id="task-form">
+        <label class="sr-only" for="task-title">Task name</label>
+        <input id="task-title" name="title" maxlength="100" placeholder="e.g. Review biology notes" required>
+        <div class="form-row">
+          <label>Due date <input id="task-date" type="date"></label>
+          <label>Priority
+            <select id="task-priority">
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+          <button type="submit">Add task</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="task-section">
+      <div class="section-heading">
+        <h2>Your tasks</h2>
+        <label class="filter-label">Show
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="active">To do</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state">No tasks here yet. Add one above to get started.</p>
+    </section>
+    <footer>FocusFlow saves your tasks in this browser using local storage.</footer>
+  </main>
+  <script src="src/app.js"></script>
+</body>
+</html>
